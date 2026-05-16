@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mastermind</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="screen-setup">
+    <main class="app-shell setup-shell">
+        <section class="hero-card setup-layout">
+            <div class="hero-copy">
+                <p class="eyebrow">Guessing game</p>
+                <h1>Mastermind</h1>
+                <p class="hero-text">
+                    Choose the mode, pick numbers or alphabets, set the code length, and play a clean 2-player or computer code-breaking game with unique characters only.
+                </p>
+                <div class="hero-badges">
+                    <span>No repeated values</span>
+                    <span>Computer mode</span>
+                    <span>2-player multiplayer</span>
+                </div>
+            </div>
+
+            <div class="setup-card">
+                <h2>Game setup</h2>
+
+                <div class="field-grid">
+                    <label class="field">
+                        <span>Game mode</span>
+                        <select id="mode">
+                            <option value="computer">Play vs computer</option>
+                            <option value="multiplayer">Multiplayer</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Code type</span>
+                        <select id="symbolSet">
+                            <option value="numbers">Numbers</option>
+                            <option value="alphabets">Alphabets</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Code length</span>
+                        <select id="digitCount">
+                            <option value="4">4 characters</option>
+                            <option value="5">5 characters</option>
+                            <option value="6">6 characters</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="info-strip">
+                    <div>
+                        <strong>Fair codes</strong>
+                        <p>Every code uses unique values with no repeats.</p>
+                    </div>
+                    <div>
+                        <strong>2-player flow</strong>
+                        <p>Player 1 sets the code. Player 2 guesses it.</p>
+                    </div>
+                </div>
+
+                <button id="startGameBtn" class="primary-btn">Start game</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const startGameBtn = document.getElementById('startGameBtn');
+
+        startGameBtn.addEventListener('click', () => {
+            const settings = {
+                mode: document.getElementById('mode').value,
+                digitCount: parseInt(document.getElementById('digitCount').value, 10),
+                symbolSet: document.getElementById('symbolSet').value
+            };
+
+            sessionStorage.setItem('mastermindSettings', JSON.stringify(settings));
+            window.location.href = 'game.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mastermind Game</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="screen-game">
+    <main class="app-shell game-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Mastermind</p>
+                <h1>Crack the hidden code</h1>
+            </div>
+            <div class="topbar-actions">
+                <div class="settings-chip" id="settingsSummary">Mode · Numbers · 4 chars</div>
+                <a href="index.html" class="secondary-link">Change setup</a>
+            </div>
+        </header>
+
+        <section class="status-banner" id="globalMessage">
+            Start the round. Follow the instructions shown here for setup, guessing, and AI feedback.
+        </section>
+
+        <section id="multiplayerSetup" class="card multiplayer-card hidden">
+            <div class="card-head multiplayer-head">
+                <div>
+                    <p class="eyebrow">Multiplayer setup</p>
+                    <h2 id="setupHeading">Player 1 enters a secret code</h2>
+                </div>
+                <span class="mini-tag soft-tag">2-player mode</span>
+            </div>
+
+            <p class="muted-text multiplayer-copy" id="setupInstruction">
+                Player 1, enter a unique secret code and then pass the device to Player 2.
+            </p>
+
+            <div id="multiplayerSecretBoxes" class="box-container centered-boxes"></div>
+
+            <div class="button-row centered-actions">
+                <button id="saveMultiplayerSecret" class="primary-btn">Save secret</button>
+                <button id="clearMultiplayerSecret" class="ghost-btn">Clear</button>
+            </div>
+
+            <div id="multiplayerSetupMessage" class="inline-note">Waiting for Player 1 to enter a code.</div>
+        </section>
+
+        <section class="panel-grid">
+            <article class="card game-card player-card">
+                <div class="card-head">
+                    <div class="head-copy">
+                        <p class="eyebrow" id="playerPanelLabel">Your turn</p>
+                        <h2 id="playerHeading">Guess the computer code</h2>
+                    </div>
+                    <span class="mini-tag top-pill" id="turnBadge">Player guessing</span>
+                </div>
+
+                <p class="muted-text intro-copy" id="playerInstruction">
+                    Enter your guess. Green means right character in the right place. Yellow means the character exists but is in the wrong place.
+                </p>
+
+                <div id="playerBoxes" class="box-container centered-boxes"></div>
+
+                <div class="button-row centered-actions">
+                    <button id="submitPlayerGuess" class="primary-btn">Submit guess</button>
+                    <button id="clearPlayerGuess" class="ghost-btn">Clear</button>
+                </div>
+
+                <div id="playerResult" class="result-box">No guess submitted yet.</div>
+            </article>
+
+            <article class="card game-card ai-card" id="aiPanel">
+                <div class="card-head">
+                    <div class="head-copy">
+                        <p class="eyebrow">Computer turn</p>
+                        <h2 id="aiHeading">Computer guesses your code</h2>
+                    </div>
+                    <span class="mini-tag top-pill" id="aiStatusTag">Awaiting guess</span>
+                </div>
+
+                <p class="muted-text intro-copy" id="aiInstruction">
+                    When the computer shows a guess, click every position that is correct. You can select multiple positions at once, then choose Yes or No.
+                </p>
+
+                <div id="aiBoxes" class="box-container centered-boxes"></div>
+
+                <div class="feedback-tools">
+                    <div class="button-row centered-actions">
+                        <button id="aiGuessBtn" class="primary-btn">Let AI guess</button>
+                    </div>
+
+                    <div class="button-row centered-actions wrap-actions">
+                        <button id="markSelectedYes" class="success-btn">Yes for selected</button>
+                        <button id="markSelectedNo" class="danger-btn">No for selected</button>
+                        <button id="clearSelection" class="ghost-btn">Clear selection</button>
+                    </div>
+                </div>
+
+                <div id="aiResult" class="result-box">The computer has not guessed yet.</div>
+            </article>
+        </section>
+    </main>
+
+    <section id="winnerOverlay" class="winner-overlay hidden" aria-live="polite">
+        <div class="winner-card">
+            <div class="celebration-ring ring-a"></div>
+            <div class="celebration-ring ring-b"></div>
+            <div class="celebration-ring ring-c"></div>
+            <p class="eyebrow">Round complete</p>
+            <h2 id="winnerTitle">Code cracked</h2>
+            <p id="winnerText">A winner has been decided.</p>
+            <div class="button-row centered-actions">
+                <a href="index.html" id="playAgainLink" class="primary-link">Play again</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
